@@ -1,0 +1,354 @@
+'use client';
+
+import { useState } from 'react';
+
+/* ==========================================================================
+   1. DADOS INICIAIS (SIMULAÇÃO DO BANCO DE DADOS)
+   ==========================================================================
+   
+   Como o projeto ainda não está conectado ao PostgreSQL + Prisma,
+   utilizamos dados fictícios para simular os registros de ponto.
+
+   Cada objeto representa um registro realizado por um funcionário.
+
+   Estrutura:
+   - id            -> identificador único
+   - nome          -> nome do funcionário
+   - departamento  -> setor da empresa
+   - hora          -> horário do registro
+   - tipo          -> ENTRADA ou SAIDA
+   - status        -> situação do registro
+*/
+
+const registrosIniciais = [
+  {
+    id: 1,
+    nome: 'Carlos Silva',
+    departamento: 'TI',
+    hora: '08:02',
+    tipo: 'ENTRADA',
+    status: 'No Horário'
+  },
+  {
+    id: 2,
+    nome: 'Ana Souza',
+    departamento: 'RH',
+    hora: '09:15',
+    tipo: 'ENTRADA',
+    status: 'Atraso'
+  },
+  {
+    id: 3,
+    nome: 'Carlos Silva',
+    departamento: 'TI',
+    hora: '12:00',
+    tipo: 'SAIDA',
+    status: 'Intervalo'
+  },
+];
+
+/* ==========================================================================
+   2. COMPONENTE PRINCIPAL DO DASHBOARD
+   ==========================================================================
+   
+   Esta função representa toda a página do painel administrativo.
+
+   O Dashboard possui:
+   - Cabeçalho
+   - Cards de métricas
+   - Tabela de monitoramento
+*/
+
+export default function DashboardAdmin() {
+
+  /* ==========================================================================
+     3. GERENCIAMENTO DE ESTADO COM useState
+     ==========================================================================
+     
+     O Hook useState armazena informações dinâmicas dentro do React.
+
+     registros     -> variável que guarda os registros exibidos
+     setRegistros  -> função que atualiza os registros
+  */
+
+  const [registros, setRegistros] = useState(registrosIniciais);
+
+  /* ==========================================================================
+     4. RETORNO VISUAL DA PÁGINA (JSX)
+     ==========================================================================
+     
+     Todo o conteúdo abaixo será renderizado no navegador.
+  */
+
+  return (
+
+    /* ==========================================================================
+       5. CONTAINER PRINCIPAL
+       ==========================================================================
+       
+       min-h-screen -> ocupa toda altura da tela
+       bg-black     -> fundo preto
+       text-slate   -> cor padrão dos textos
+       p-8          -> espaçamento interno
+    */
+
+    <div className="min-h-screen bg-black text-slate-100 p-8">
+
+      {/* ======================================================================
+          6. CABEÇALHO DO DASHBOARD
+          ======================================================================
+          
+          Área superior contendo:
+          - Título principal
+          - Subtítulo
+          - Botão de relatório
+      */}
+
+      <div className="max-w-6xl mx-auto flex justify-between items-center border-b border-slate-800 pb-6 mb-8">
+
+        {/* ------------------------------------------------------------------
+            6.1 ÁREA DOS TÍTULOS
+        ------------------------------------------------------------------ */}
+
+        <div>
+
+          {/* Título principal */}
+          <h1 className="text-3xl font-bold text-white tracking-tight">
+            Painel de Controle
+          </h1>
+
+          {/* Subtítulo */}
+          <p className="text-slate-400 text-sm mt-1">
+            Monitoramento em tempo real — Nexora Ponto
+          </p>
+
+        </div>
+
+        {/* ------------------------------------------------------------------
+            6.2 BOTÃO DE RELATÓRIO
+        ------------------------------------------------------------------
+        
+            Futuramente poderá:
+            - gerar PDF
+            - exportar Excel
+            - emitir relatórios
+        */}
+
+        <button className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+          Gerar Relatório PDF
+        </button>
+
+      </div>
+
+      {/* ======================================================================
+          7. CARDS DE MÉTRICAS
+          ======================================================================
+          
+          Os cards exibem informações rápidas do sistema.
+          
+          grid-cols-1    -> 1 coluna em telas pequenas
+          md:grid-cols-3 -> 3 colunas em telas médias/grandes
+      */}
+
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        {/* ------------------------------------------------------------------
+            7.1 CARD - PRESENTES HOJE
+        ------------------------------------------------------------------ */}
+
+        <div className="bg-slate-900/50 border border-blue-950 p-6 rounded-xl">
+
+          <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider">
+            Presentes Hoje
+          </p>
+
+          <p className="text-3xl font-bold text-white mt-2">
+            24 / 30
+          </p>
+
+        </div>
+
+        {/* ------------------------------------------------------------------
+            7.2 CARD - ALERTAS DE ATRASO
+        ------------------------------------------------------------------ */}
+
+        <div className="bg-slate-900/50 border border-blue-950 p-6 rounded-xl">
+
+          <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider">
+            Alertas de Atraso
+          </p>
+
+          <p className="text-3xl font-bold text-amber-400 mt-2">
+            2
+          </p>
+
+        </div>
+
+        {/* ------------------------------------------------------------------
+            7.3 CARD - TOKENS ATIVOS
+        ------------------------------------------------------------------ */}
+
+        <div className="bg-slate-900/50 border border-blue-950 p-6 rounded-xl">
+
+          <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider">
+            Tokens Ativos
+          </p>
+
+          <p className="text-3xl font-bold text-blue-400 mt-2">
+            32
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* ======================================================================
+          8. TABELA DE REGISTROS
+          ======================================================================
+          
+          Esta tabela exibe:
+          - Funcionário
+          - Departamento
+          - Horário
+          - Tipo do registro
+          - Status
+      */}
+
+      <div className="max-w-6xl mx-auto bg-slate-900/40 border border-slate-800 rounded-xl overflow-hidden">
+
+        {/* ------------------------------------------------------------------
+            8.1 TÍTULO DA TABELA
+        ------------------------------------------------------------------ */}
+
+        <div className="p-6 border-b border-slate-800">
+
+          <h2 className="text-lg font-semibold text-white">
+            Últimos Registros
+          </h2>
+
+        </div>
+
+        {/* ------------------------------------------------------------------
+            8.2 CONTAINER RESPONSIVO
+        ------------------------------------------------------------------
+        
+            overflow-x-auto permite rolagem horizontal
+            em telas menores.
+        */}
+
+        <div className="overflow-x-auto">
+
+          <table className="w-full text-left border-collapse">
+
+            {/* ==============================================================
+                8.3 CABEÇALHO DA TABELA
+            ============================================================== */}
+
+            <thead>
+
+              <tr className="bg-slate-900/80 text-slate-400 text-xs uppercase font-semibold">
+
+                <th className="p-4">Funcionário</th>
+
+                <th className="p-4">Departamento</th>
+
+                <th className="p-4">Horário</th>
+
+                <th className="p-4">Tipo</th>
+
+                <th className="p-4">Status</th>
+
+              </tr>
+
+            </thead>
+
+            {/* ==============================================================
+                8.4 CORPO DA TABELA
+            ==============================================================
+            
+                O método .map() percorre todos os registros
+                e cria automaticamente uma linha para cada item.
+            */}
+
+            <tbody className="divide-y divide-slate-800 text-sm">
+
+              {registros.map((reg) => (
+
+                <tr
+                  key={reg.id}
+                  className="hover:bg-slate-900/30 transition-colors"
+                >
+
+                  {/* ------------------------------------------------------
+                      8.4.1 NOME DO FUNCIONÁRIO
+                  ------------------------------------------------------ */}
+
+                  <td className="p-4 font-medium text-white">
+                    {reg.nome}
+                  </td>
+
+                  {/* ------------------------------------------------------
+                      8.4.2 DEPARTAMENTO
+                  ------------------------------------------------------ */}
+
+                  <td className="p-4 text-slate-300">
+                    {reg.departamento}
+                  </td>
+
+                  {/* ------------------------------------------------------
+                      8.4.3 HORÁRIO
+                  ------------------------------------------------------ */}
+
+                  <td className="p-4 text-slate-300">
+                    {reg.hora}
+                  </td>
+
+                  {/* ------------------------------------------------------
+                      8.4.4 TIPO DE REGISTRO
+                  ------------------------------------------------------
+                  
+                      Renderização condicional:
+                      
+                      ENTRADA -> verde
+                      SAIDA   -> vermelho
+                  */}
+
+                  <td className="p-4">
+
+                    <span
+                      className={`px-2 py-1 rounded text-xs font-semibold ${
+                        reg.tipo === 'ENTRADA'
+                          ? 'bg-emerald-950 text-emerald-400'
+                          : 'bg-red-950 text-red-400'
+                      }`}
+                    >
+
+                      {reg.tipo}
+
+                    </span>
+
+                  </td>
+
+                  {/* ------------------------------------------------------
+                      8.4.5 STATUS DO REGISTRO
+                  ------------------------------------------------------ */}
+
+                  <td className="p-4 text-slate-400">
+                    {reg.status}
+                  </td>
+
+                </tr>
+
+              ))}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
